@@ -55,7 +55,8 @@ def candidate_versions(api, app_id):
 
 def adp_id(api, version_id):
     try:
-        return api.get(f"/v1/appStoreVersions/{version_id}/alternativeDistributionPackage")["data"]["id"]
+        package = api.get(f"/v1/appStoreVersions/{version_id}/alternativeDistributionPackage")["data"]
+        return package["id"] if package else None
     except AppStoreConnectError as error:
         if "failed with 404" in str(error):
             return None
